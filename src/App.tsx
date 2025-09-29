@@ -11,6 +11,7 @@ function App() {
     <>
       <div>
         Graphs;
+        yarn
       </div>
     </>
   )

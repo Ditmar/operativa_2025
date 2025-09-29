@@ -1,3 +1,4 @@
+import { dijkstra } from "./algorithms/Dijkstra";
 import type Edges from "./Edges";
 import Vertex from "./Vertex";
 
@@ -15,7 +16,7 @@ export class Graph {
         const v6: Vertex = new Vertex("v6");
         const v7: Vertex = new Vertex("v7");
         const edge1 = v1.addNeighbor(v2, 10);
-        const edge2 =  v1.addNeighbor(v3, 3);
+        const edge2 = v1.addNeighbor(v3, 3);
         const edge3 = v2.addNeighbor(v1, 10);
         const edge4 = v2.addNeighbor(v4, 5);
         const edge5 = v3.addNeighbor(v4, 3);
@@ -57,4 +58,32 @@ export class Graph {
     public getEdges() {
         return this.edgeList;
     }
+    
 }
+const runTest = () => {
+    const graph = new Graph();
+    const vertices = graph.getVertex();
+    if (vertices.length === 0) {
+        console.warn("Grafo vacío: no hay vértices para probar.");
+        return;
+    }
+
+    // resetear isVisited por si se corrió antes
+    vertices.forEach(v => {
+        if (typeof v.setIsVisited === "function") v.setIsVisited(false);
+    });
+
+    const source = vertices[0]; // v1
+    console.log("Ejecutando Dijkstra desde:", source.label);
+
+    try {
+        const result = dijkstra(graph, source);
+        console.log("\n=== RESULTADOS DE DIJKSTRA ===");
+        console.log("Distancias mínimas:", result.distances);
+        console.log("Predecesores:", result.previous);
+    } catch (err) {
+        console.error("Error al ejecutar Dijkstra:", err);
+    }
+};
+
+runTest();
