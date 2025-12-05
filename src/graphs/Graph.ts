@@ -32,6 +32,7 @@ export class Graph {
         this.addVertex(v4);
         this.addVertex(v5);
         this.addVertex(v6);
+        this.addVertex(v7);
         this.addEdges(edge1);
         this.addEdges(edge2);
         this.addEdges(edge3);
